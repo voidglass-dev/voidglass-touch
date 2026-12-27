@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 180" role="img" aria-label="Voidglass Touch">
+  <rect width="720" height="180" rx="24" fill="#0a1220"/>
+  <g transform="translate(36,24) scale(1.32)">
+    <g stroke="#cfe8f2" stroke-opacity="0.35" stroke-width="0.8" stroke-linejoin="round">
+      <polygon points="12,16 36,16 50,48 54,86 42,86" fill="#163d70"/>
+      <polygon points="12,16 36,16 42,38 24,30" fill="#1b4a87"/>
+      <polygon points="12,16 24,30 42,86" fill="#12325f"/>
+      <polygon points="50,48 64,16 88,16 54,86" fill="#27707e"/>
+      <polygon points="64,16 88,16 72,38" fill="#35909c"/>
+      <polygon points="72,38 88,16 54,86" fill="#1f5f6e"/>
+    </g>
+    <circle cx="47" cy="78" r="3.2" fill="#f59e0b"/>
+  </g>
+  <text x="196" y="108" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="54" letter-spacing="0.5"><tspan fill="#ffffff">Voidglass</tspan><tspan dx="14" fill="#9fd3e0">Touch</tspan><tspan dx="4" fill="#f59e0b">.</tspan></text>
+</svg>

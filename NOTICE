@@ -1,0 +1,29 @@
+Licence notices for Voidglass Touch. You do not need to read this file
+to use the app; it records who owns what in the package.
+
+Voidglass Touch is an unofficial, independent StarDeck fork. It adds browser controls, local pairing, editable layouts and input safeguards. Neither Roberts Space Industries nor Cloud Imperium Games endorses or supports it. Recipients take rights in RSI materials directly from RSI under LICENSE. Free, non-commercial use for Star Citizen only.
+
+StarDeck
+Copyright Cloud Imperium Games
+
+This product includes software developed by Cloud Imperium Games.
+The Star Citizen Developer Terms and Licence in LICENSE covers this product.
+
+These files are not covered by that licence. In the source tree see
+tools/sc-icons/LICENSE.md. In the Windows package see
+LICENSES/LicenseRef-CIG-Assets.txt. In the copied notice, 'this directory' means tools/sc-icons/ in the source:
+- tools/sc-icons/: Star Citizen UI icons and ship makers' logos.
+- tools/brand/stardeck_emblem.svg and com.cloudimperiumgames.stardeck.sdPlugin/imgs/: StarDeck
+  brand art.
+- crates/sc-streamdeck/assets/fonts/CIGGEOCON.otf: a Cloud Imperium Games font.
+
+The source notice at tools/sc-icons/LICENSE.md also travels in LICENSES/LicenseRef-CIG-Assets.txt. Its named paths cover the icon directory, specified emblem, plugin images and embedded CIGGEOCON font. Keep the notice with these files. No trademark rights or separate asset-pack rights are granted.
+
+Third-party fonts in crates/sc-streamdeck/assets/fonts/ in the source
+tree, embedded in the programs in the Windows package:
+- Aldrich, Electrolize, Orbitron, Saira Condensed and VT323, licensed under the SIL Open Font
+  License 1.1. In the source tree see OFL.txt in that folder. In the
+  Windows package see LICENSES/OFL-1.1.txt.
+
+The plugin binary contains third-party Rust crates. THIRD_PARTY_LICENSES.md lists every bundled
+dependency and its license. THIRD_PARTY_NOTICES.txt contains their full license and notice texts.

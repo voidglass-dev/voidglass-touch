@@ -1,0 +1,138 @@
+# Voidglass Touch Windows build.
+#
+# The repository was seeded by text-only snapshot pushes, so 145
+# tracked binary files (embedded fonts, golden-test PNGs, one sc-icons PNG)
+# are not in git. They are byte-identical to upstream StarDeck v1.0.1, so
+# this workflow restores them from the pinned upstream commit and verifies
+# every SHA-256 before building (scripts/fetch-upstream-binaries.py). The
+# 4 Voidglass-branded plugin/category PNGs are never fetched; they are
+# regenerated from tools/brand/voidglass_mark.svg by `cargo xtask brand-art`.
+# Nobody needs to do a manual binary push for CI to build Windows.
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    env:
+      # libz-sys must build its bundled static zlib (see the zlib-headers
+      # step below), never divert to a vcpkg tree that happens to be on
+      # the runner image: a vcpkg zlib would change the linkage and would
+      # not produce the OUT_DIR headers that step relies on.
+      VCPKGRS_DISABLE: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Restore pinned upstream binaries (fonts, goldens, sc-icons PNG)
+        shell: pwsh
+        run: |
+          python scripts/fetch-upstream-binaries.py
+          python scripts/fetch-upstream-binaries.py --check
+
+      - name: Install protoc
+        shell: pwsh
+        run: |
+          choco install protoc -y --no-progress
+          protoc --version
+
+      - name: Install Rust (stable, Windows MSVC target)
+        shell: pwsh
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add x86_64-pc-windows-msvc
+          rustc --version
+          cargo --version
+
+      # freetype-sys (bundled, via xtask's freetype-rs) compiles its own
+      # libpng, whose pngstruct.h includes "zlib.h". Its build script
+      # hardcodes a relative include path (libz-sys/src/zlib) that does
+      # not exist inside the freetype-sys crate and ignores the
+      # DEP_Z_INCLUDE metadata libz-sys emits, so on MSVC -- which has
+      # no system zlib.h, unlike Linux's /usr/include -- the compile
+      # dies with C1083: Cannot open include file: 'zlib.h'. No vcpkg or
+      # system zlib is needed: on MSVC libz-sys already builds its
+      # bundled zlib statically and copies zlib.h/zconf.h into its
+      # OUT_DIR/include. Build libz-sys first, then put that directory
+      # on INCLUDE (the MSVC compiler's header search path) for every
+      # later step, so the header freetype's libpng sees is exactly the
+      # one matching the static z.lib libz-sys links.
+      - name: Build bundled zlib and expose its headers (freetype-sys libpng)
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          cargo build --locked -p libz-sys
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # Both cargo build-dir layouts: libz-sys\<hash> (Cargo 1.100+)
+          # and libz-sys-<hash> (older), so a pinned older toolchain
+          # does not silently miss the headers.
+          $headers = @(Get-ChildItem -Path 'target\debug\build\libz-sys\*\out\include\zlib.h', 'target\debug\build\libz-sys-*\out\include\zlib.h' -File -ErrorAction SilentlyContinue | Sort-Object LastWriteTime -Descending)
+          if ($headers.Count -lt 1) {
+            Write-Host '::error::libz-sys did not produce out\include\zlib.h under target\debug\build\libz-sys\<hash> or libz-sys-<hash>; freetype-sys bundled libpng would fail with C1083 zlib.h'
+            exit 1
+          }
+          $include = $headers[0].Directory.FullName
+          if (-not (Test-Path -LiteralPath (Join-Path $include 'zconf.h') -PathType Leaf)) {
+            Write-Host "::error::zconf.h missing next to zlib.h in $include"
+            exit 1
+          }
+          Write-Host "Bundled zlib headers for freetype-sys libpng: $include"
+          "INCLUDE=$include;$env:INCLUDE" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
+
+      # README "Build the first time": the first generate writes
+      # manifest.json then stops on the missing art, so its failure is
+      # expected; the second generate must pass.
+      - name: Generate bundle and art
+        shell: pwsh
+        run: |
+          cargo xtask generate
+          if ($LASTEXITCODE -eq 0) { Write-Host "first generate passed outright" }
+          cargo xtask placeholder-art
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo xtask brand-art
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo xtask ann-art
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo xtask asset-art
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo xtask generate
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Test workspace (golden images restored above)
+        shell: pwsh
+        run: |
+          cargo test --locked --workspace
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked --manifest-path deckview/Cargo.toml
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+      - name: Package Windows zip
+        shell: pwsh
+        run: |
+          powershell -ExecutionPolicy Bypass -File scripts\package-windows.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-ChildItem dist
+
+      - name: Upload Windows zip and hash
+        uses: actions/upload-artifact@v4
+        with:
+          name: VoidglassTouch-windows
+          path: |
+            dist/VoidglassTouch-windows.zip
+            dist/VoidglassTouch-windows.zip.sha256
+          if-no-files-found: error
+          retention-days: 14

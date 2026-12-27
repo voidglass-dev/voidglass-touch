@@ -1,0 +1,41 @@
+name: Report a problem or raise a privacy concern
+description: Public reports only. No guaranteed response or fix.
+title: "[Report] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Everyone can read this.** Leave out personal data, passwords, passphrases, codes, QR images, addresses, pairing links, settings files and exploit details. For a sensitive issue, name only the general area. No private support or guaranteed response, fix or timeline.
+  - type: dropdown
+    id: topic
+    attributes:
+      label: Topic
+      options:
+        - Bug or setup problem
+        - Privacy question
+        - Security concern (general description only)
+    validations:
+      required: true
+  - type: input
+    id: build
+    attributes:
+      label: Release version or commit, if known
+  - type: input
+    id: setup
+    attributes:
+      label: Windows version, device and browser version
+      description: Leave out names and identifiers.
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened or what would you like to know?
+      description: For a bug, include safe steps, expected and actual results and Demo or live mode. Include only fully redacted log excerpts.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before posting
+      options:
+        - label: I removed personal data, credentials, pairing details and sensitive security information.
+          required: true
