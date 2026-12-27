@@ -1,50 +1,55 @@
 <p align="center"><img src="docs/assets/voidglass-touch-lockup.svg" width="440" alt="Voidglass Touch"></p>
 
-# A touch deck for Star Citizen
+<p align="center"><strong>Your Star Citizen flight deck, on the touchscreen you already own.</strong></p>
 
-Check shields, watch fuel and change flight modes from a tablet, phone or second screen. Voidglass Touch runs on your gaming PC. The deck opens in a browser without Stream Deck hardware or software.
+Voidglass Touch is a port/fork of [StarDeck](https://developers.robertsspaceindustries.com/resources/streamdeck/) that runs its live keys and dials in a browser — on a tablet, phone or second monitor — instead of Elgato Stream Deck hardware. No Stream Deck, no extra software to buy: run one program on your gaming PC, scan a QR code, and fly.
 
-**[Windows zip in Releases](https://github.com/voidglass-dev/voidglass-touch/releases)** · [Setup guide](packaging/README-FIRST.txt) · [Support and privacy](#support-and-privacy)
+<p align="center"><strong><a href="https://github.com/voidglass-dev/voidglass-touch/releases">⬇ Download Voidglass Touch for Windows</a></strong> &nbsp;·&nbsp; Free &nbsp;·&nbsp; No Stream Deck required</p>
 
-**Free · Non-commercial · Star Citizen only · Trusted home network only · Unsupported**
+<p align="center"><em>Download link goes to this project's GitHub Releases page. No public release is published yet, so there is nothing to download there until v1.0.0 is released.</em></p>
 
-This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games.
+![Voidglass Touch Plus XL deck in Demo mode: live shield, hull, fuel and speed keys above six dial strips](docs/assets/deck-flight.png)
 
-<a href="docs/assets/profiles.png"><picture>
-  <source media="(max-width: 560px)" srcset="docs/assets/compact.png">
-  <img src="docs/assets/profiles.png" alt="Profile picker showing layouts including Mobile, Neo and Plus XL with key and dial counts">
-</picture></a>
+<p align="center"><em>Plus XL deck in Demo mode — 36 keys, 6 dial strips, 9 pages.</em></p>
 
-## Before you start
+## Why pilots use it
 
-Use 64-bit Windows 10 or later, Star Citizen with telemetry and a modern browser on the same trusted network. **Traffic is unencrypted. Never forward port 8642 or use public Wi-Fi.** Paired devices can see game data and send actions.
+- **Live ship data at a glance** — shields, hull, fuel, speed, quantum and operator mode update in real time from Star Citizen Telemetry.
+- **Touch keys and dials** — tap keys, drag dial strips sideways to scrub values like speed limiter and shield balance.
+- **Pages for every job** — Flight, Ship, Ship Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning.
+- **Layouts for every screen** — Plus XL for a big tablet or second monitor, Mobile and Neo for phones and small displays. Each paired device remembers its own profile.
+- **Make it yours** — edit the layout on your PC, swap actions, tune each key, and pick a manufacturer theme that follows the ship you're flying.
+- **Dangerous keys stay dangerous** — eject, self-destruct and emergency exit need a deliberate press-and-hold. Let go and nothing happens.
+- **Demo mode built in** — explore the whole deck with simulated data before you ever connect it to the game.
 
-The app has no account, analytics or cloud service of its own. A telemetry passphrase you enter is saved in **plain text** on your PC.
+## Get flying in three steps
 
-## Connect your deck
+You need 64-bit Windows 10 or later on your gaming PC, Star Citizen, and a tablet, phone or second screen on the same home network.
 
-1. In **Releases → Assets**, choose `VoidglassTouch-windows.zip`. Skip the source archives. If the zip is missing, no Windows build is available. In PowerShell in your download folder, run `Get-FileHash .\VoidglassTouch-windows.zip -Algorithm SHA256`. Compare the result with the release notes. Stop on a mismatch. A match alone can’t prove safety.
-2. Extract everything to a new folder. Double-click **voidglass-touch.exe**. Keep the console open. Allow firewall access on **Private networks only**. The programs are unsigned. If Windows or Firefox blocks them, [check the warning](packaging/README-FIRST.txt). Leave Defender on.
-3. The PC browser should pair automatically. Otherwise open the latest **This PC** link in the console. Select **Telemetry → Demo data** to practise without controlling the game.
-4. Choose **Pair device** on the PC. Scan the QR code with your other device. Codes work once for 10 minutes. Keep codes, links and QR images private.
-5. In the game’s **Options → Comms, FOIP, VR & Head Tracking**, [enable Game Telemetry and Game Telemetry Actions](https://developers.robertsspaceindustries.com/resources/streamdeck/options/). Normal play needs no `user.cfg` change. Select **Live game data** on the PC. First launch defaults to live. Later launches remember the mode.
+1. **Download and run.** From the [Releases page](https://github.com/voidglass-dev/voidglass-touch/releases) linked above, download `VoidglassTouch-windows.zip`, extract it to a new folder, and double-click **voidglass-touch.exe**. Keep the console window open, and allow firewall access on **Private networks only**.
+2. **Pair your screen.** The deck opens in your PC browser automatically. Choose **Pair device**, then scan the QR code with your tablet or phone. That's it — the deck is live on that screen.
+3. **Turn on telemetry.** In Star Citizen, open **Options → Comms, FOIP, VR & Head Tracking** and [enable Game Telemetry and Game Telemetry Actions](https://developers.robertsspaceindustries.com/resources/streamdeck/options/). Back in Voidglass Touch, select **Live game data** — or stay in **Demo data** to practise safely first.
 
-## Using the deck
+> First launch defaults to live data; later launches remember your choice. Normal play needs no `user.cfg` changes.
 
-Tap keys or drag dial strips sideways. Hold dangerous controls continuously for about 1.5 seconds. Release early to cancel. **Stop pressing if you see STALE.** Grey values can be old while commands still work.
+### Good to know
 
-**On the PC**, use **Edit layout** and wait for **Saved**. **Reset layout** clears layout and per-key edits but keeps shared settings and theme. **App settings** includes the game connection and theme.
+- The programs are unsigned, so your browser may warn you when you download the zip. Only run a zip you downloaded from this project's Releases page, and check its SHA-256 against the release notes if you want to be sure:
+  `Get-FileHash .\VoidglassTouch-windows.zip -Algorithm SHA256`
+- Pairing codes work once and expire after 10 minutes. Keep codes, links and QR images private.
+- On the PC, **Edit layout** changes keys and actions (wait for **Saved**). **Reset layout** clears layout and per-key edits but keeps shared settings and theme. On a paired screen, tap the profile name to switch layouts; **App settings** there affects only that device.
+- Your tablet or phone may turn its screen off after a short time. If that happens while you fly, go to that device's display settings and set its screen timeout (sometimes called Auto-Lock) to a longer time, or to Never, while you play. You can change it back afterwards.
+- **Stop pressing if you see STALE.** Grey values can be old while commands still work.
 
-**On a paired screen**, tap the profile name to change layouts. **App settings** affects only that device. If it still locks, adjust Auto-Lock or screen timeout temporarily.
+## Safety, privacy and support
 
-[![Device settings showing dial speed, dial buttons and the screen lock warning](docs/assets/device-settings.png)](docs/assets/device-settings.png)
+- **Trusted home network only.** Traffic is unencrypted: never forward port 8642, never use public Wi-Fi. Paired devices can see game data and send actions, so only pair screens you control. **Revoke devices** signs everyone out and replaces the code.
+- No account, no analytics, no cloud service. A telemetry passphrase you enter is saved in plain text on your PC, in `%LOCALAPPDATA%\VoidglassTouch\` — delete that folder and clear browser site data to remove everything. Press **Ctrl+C** in the console to stop the program.
+- **Free, unofficial and unsupported.** Voidglass Touch is provided as is, with no guarantee of a reply, fix or timeline. [GitHub Issues](https://github.com/voidglass-dev/voidglass-touch/issues) is the only support, privacy and security contact, and reports there are public — never post personal data, credentials, pairing details, settings files or exploit details. Include your version, Windows version, device, browser and safe reproduction steps.
+- This project is unofficial and independent. It is neither endorsed nor supported by Roberts Space Industries or Cloud Imperium Games. Don't send fork reports to RSI or CIG.
 
-## Support and privacy
+## Credits and licence
 
-Provided as is. [GitHub Issues](https://github.com/voidglass-dev/voidglass-touch/issues) is the only support, privacy and security contact. Reports are public. There’s no private support or guarantee of a reply, fix or timeline. Don’t send fork reports to RSI or CIG.
+Voidglass Touch is a fork of StarDeck, adding the browser touch deck, local pairing and layout editing. All credit for the original actions, profiles and telemetry work goes to the StarDeck and RSI teams; this fork exists under their published licence for free, non-commercial, Star Citizen use only.
 
-Include the version, Windows version, device, browser and safe steps. Remove names, addresses and codes from logs. Never post personal data, credentials, pairing details, settings files or exploit details.
-
-**Revoke devices** signs everyone out and replaces the code. Press **Ctrl+C** in the console to stop. Removing the program leaves PC settings and any typed passphrase in `%LOCALAPPDATA%\VoidglassTouch\`. Delete that folder and clear site data in each browser separately.
-
-Based on StarDeck. This fork adds a browser deck, local pairing and layout editing. [Licence](LICENSE) · [Notices](NOTICE) · [Artwork](tools/sc-icons/LICENSE.md) · [Trademarks](TRADEMARKS.md) · [Third-party licences](THIRD_PARTY_LICENSES.md) · [Full texts](THIRD_PARTY_NOTICES.txt)
+[Licence](LICENSE) · [Notices](NOTICE) · [Artwork](tools/sc-icons/LICENSE.md) · [Trademarks](TRADEMARKS.md) · [Third-party licences](THIRD_PARTY_LICENSES.md) · [Full texts](THIRD_PARTY_NOTICES.txt)
