@@ -6,9 +6,9 @@ Voidglass Touch is a port/fork of [StarDeck](https://github.com/cig-oss/sc-stard
 
 <p align="center"><strong><a href="https://github.com/voidglass-dev/voidglass-touch/releases">⬇ Download Voidglass Touch for Windows</a></strong> &nbsp;·&nbsp; Free &nbsp;·&nbsp; No Stream Deck required</p>
 
-![Voidglass Touch Plus XL deck in Demo mode: live shield, hull, fuel and speed keys above six dial strips](docs/assets/deck-flight.png)
+![Voidglass Touch Plus XL flight deck on a tablet, showing live shield, hull, fuel and speed keys](docs/assets/tablet-plus-xl.png)
 
-<p align="center"><em>Plus XL deck in Demo mode — 36 keys, 6 dial strips, 9 pages.</em></p>
+<p align="center"><em>Plus XL deck on a tablet — 36 keys, 6 dial strips, 9 pages.</em></p>
 
 ## Why pilots use it
 
@@ -16,6 +16,11 @@ Voidglass Touch is a port/fork of [StarDeck](https://github.com/cig-oss/sc-stard
 - **Touch keys and dials** — tap keys, drag dial strips sideways to scrub values like speed limiter and shield balance.
 - **Pages for every job** — Flight, Ship, Ship Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning.
 - **Layouts for every screen** — Plus XL for a big tablet or second monitor, Mobile and Neo for phones and small displays. Each paired device remembers its own profile.
+
+<p align="center"><img src="docs/assets/phone-mobile.png" width="760" alt="Voidglass Touch Mobile flight deck on a phone, showing shield, hull, speed and quantum travel keys"></p>
+
+<p align="center"><em>Mobile deck on a phone — the essentials, sized for a small screen.</em></p>
+
 - **Make it yours** — edit the layout on your PC, swap actions, tune each key, and pick a manufacturer theme that follows the ship you're flying.
 - **Dangerous keys stay dangerous** — eject, self-destruct and emergency exit need a deliberate press-and-hold. Let go and nothing happens.
 - **Demo mode built in** — explore the whole deck with simulated data before you ever connect it to the game.
