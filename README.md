@@ -2,7 +2,7 @@
 
 <p align="center"><strong>Your Star Citizen flight deck, on the touchscreen you already own.</strong></p>
 
-Voidglass Touch is a port/fork of [StarDeck](https://developers.robertsspaceindustries.com/resources/streamdeck/) that runs its live keys and dials in a browser — on a tablet, phone or second monitor — instead of Elgato Stream Deck hardware. No Stream Deck, no extra software to buy: run one program on your gaming PC, scan a QR code, and fly.
+Voidglass Touch is a port/fork of [StarDeck](https://github.com/cig-oss/sc-stardeck-plugin) that runs its live keys and dials in a browser — on a tablet, phone or second monitor — instead of Elgato Stream Deck hardware. No Stream Deck, no extra software to buy: run one program on your gaming PC, scan a QR code, and fly.
 
 <p align="center"><strong><a href="https://github.com/voidglass-dev/voidglass-touch/releases">⬇ Download Voidglass Touch for Windows</a></strong> &nbsp;·&nbsp; Free &nbsp;·&nbsp; No Stream Deck required</p>
 
@@ -50,6 +50,6 @@ You need 64-bit Windows 10 or later on your gaming PC, Star Citizen, and a table
 
 ## Credits and licence
 
-Voidglass Touch is a fork of StarDeck, adding the browser touch deck, local pairing and layout editing. All credit for the original actions, profiles and telemetry work goes to the StarDeck and RSI teams; this fork exists under their published licence for free, non-commercial, Star Citizen use only.
+Voidglass Touch is a fork of [StarDeck](https://github.com/cig-oss/sc-stardeck-plugin), adding the browser touch deck, local pairing and layout editing. All credit for the original actions, profiles and telemetry work goes to the StarDeck and RSI teams; this fork exists under their published licence for free, non-commercial, Star Citizen use only.
 
 [Licence](LICENSE) · [Notices](NOTICE) · [Artwork](tools/sc-icons/LICENSE.md) · [Trademarks](TRADEMARKS.md) · [Third-party licences](THIRD_PARTY_LICENSES.md) · [Full texts](THIRD_PARTY_NOTICES.txt)
