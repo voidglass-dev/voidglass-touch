@@ -2076,7 +2076,11 @@ impl Plugin {
             self.push_to_inspectors();
         }
 
-        if demo_changed && self.demo.is_none() && self.tick.reset_staleness().is_some() {
+        // Either direction is a new stream: the demo restarts its
+        // sequence near zero, so a live stream's high-water mark
+        // would read every demo frame as a replay and grey the
+        // deck STALE five seconds after switching.
+        if demo_changed && self.tick.reset_staleness().is_some() {
             self.on_stale_change(false);
         }
         if demo_changed {
