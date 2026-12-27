@@ -6,8 +6,6 @@ Voidglass Touch is a port/fork of [StarDeck](https://github.com/cig-oss/sc-stard
 
 <p align="center"><strong><a href="https://github.com/voidglass-dev/voidglass-touch/releases">⬇ Download Voidglass Touch for Windows</a></strong> &nbsp;·&nbsp; Free &nbsp;·&nbsp; No Stream Deck required</p>
 
-<p align="center"><em>Download link goes to this project's GitHub Releases page. No public release is published yet, so there is nothing to download there until v1.0.0 is released.</em></p>
-
 ![Voidglass Touch Plus XL deck in Demo mode: live shield, hull, fuel and speed keys above six dial strips](docs/assets/deck-flight.png)
 
 <p align="center"><em>Plus XL deck in Demo mode — 36 keys, 6 dial strips, 9 pages.</em></p>
