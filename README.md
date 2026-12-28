@@ -18,7 +18,7 @@ Voidglass Touch is a port/fork of [StarDeck](https://github.com/cig-oss/sc-stard
 
 https://github.com/user-attachments/assets/a719e672-419d-471d-8b76-98e03003779c
 
-<p align="center"><em><a href="https://github.com/user-attachments/assets/a719e672-419d-471d-8b76-98e03003779c">▶ Watch the 45-second live demo</a> — a few seconds on each page: Flight, Ship, Ship Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning.</em></p>
+<p align="center"><em>▶ Watch the 45-second live demo — a few seconds on each page: Flight, Ship, Ship Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning.</em></p>
 
 - **Layouts for every screen** — Plus XL for a big tablet or second monitor, Mobile and Neo for phones and small displays. Each paired device remembers its own profile.
 
