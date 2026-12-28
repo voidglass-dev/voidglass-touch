@@ -15,6 +15,11 @@ Voidglass Touch is a port/fork of [StarDeck](https://github.com/cig-oss/sc-stard
 - **Live ship data at a glance** — shields, hull, fuel, speed, quantum and operator mode update in real time from Star Citizen Telemetry.
 - **Touch keys and dials** — tap keys, drag dial strips sideways to scrub values like speed limiter and shield balance.
 - **Pages for every job** — Flight, Ship, Ship Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning.
+
+https://github.com/user-attachments/assets/a719e672-419d-471d-8b76-98e03003779c
+
+<p align="center"><em><a href="https://github.com/user-attachments/assets/a719e672-419d-471d-8b76-98e03003779c">▶ Watch the 45-second live demo</a> — a few seconds on each page: Flight, Ship, Ship Weapons, Ship IFCS, On Foot, Social, Mining, Salvage and Scanning.</em></p>
+
 - **Layouts for every screen** — Plus XL for a big tablet or second monitor, Mobile and Neo for phones and small displays. Each paired device remembers its own profile.
 
 <p align="center"><img src="docs/assets/phone-mobile.png" width="760" alt="Voidglass Touch Mobile flight deck on a phone, showing shield, hull, speed and quantum travel keys"></p>
